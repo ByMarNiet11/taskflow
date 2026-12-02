@@ -20,7 +20,9 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _title = TextEditingController();
   final _description = TextEditingController();
+
   String _priority = 'Media';
+  bool _isSubmitting = false;
 
   @override
   void dispose() {
@@ -30,7 +32,9 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
   }
 
   void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+    if (_isSubmitting || !_formKey.currentState!.validate()) return;
+
+    setState(() => _isSubmitting = true);
 
     final draft = TaskDraft(
       _title.text.trim(),
@@ -79,7 +83,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
               },
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _submit, child: const Text('Guardar')),
+            FilledButton(
+              onPressed: _isSubmitting ? null : _submit,
+              child: const Text('Guardar'),
+            ),
           ],
         ),
       ),

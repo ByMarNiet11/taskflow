@@ -7,7 +7,14 @@ class TaskApiService {
   TaskApiService({Dio? dio})
     : _dio =
           dio ??
-          Dio(BaseOptions(baseUrl: 'https://jsonplaceholder.typicode.com'));
+          Dio(
+            BaseOptions(
+              baseUrl: 'https://jsonplaceholder.typicode.com',
+              connectTimeout: const Duration(seconds: 10),
+              receiveTimeout: const Duration(seconds: 10),
+              sendTimeout: const Duration(seconds: 10),
+            ),
+          );
 
   static const int userId = 2;
 
