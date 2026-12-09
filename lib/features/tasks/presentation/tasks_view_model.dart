@@ -14,8 +14,42 @@ class TasksViewModel extends ChangeNotifier {
   bool isSaving = false;
   String? errorMessage;
 
+  // Sesión 14: búsqueda y filtros
+  String query = '';
+  bool onlyPending = false;
+
   List<Task> get tasks => List.unmodifiable(_tasks);
+
   bool get isEmpty => !isLoading && errorMessage == null && _tasks.isEmpty;
+
+  // Sesión 14: listado de tareas filtradas
+  List<Task> get visibleTasks {
+    final search = query.trim().toLowerCase();
+
+    return _tasks.where((task) {
+      return task.title.toLowerCase().contains(search) &&
+          (!onlyPending || !task.isCompleted);
+    }).toList();
+  }
+
+  // Sesión 14: actualizar búsqueda
+  void setQuery(String value) {
+    query = value;
+    notifyListeners();
+  }
+
+  // Sesión 14: filtrar tareas pendientes
+  void setOnlyPending(bool value) {
+    onlyPending = value;
+    notifyListeners();
+  }
+
+  // Sesión 14: limpiar filtros
+  void clearFilters() {
+    query = '';
+    onlyPending = false;
+    notifyListeners();
+  }
 
   Future<void> loadTasks() async {
     if (isLoading) return;
@@ -54,6 +88,7 @@ class TasksViewModel extends ChangeNotifier {
     if (current == null) return;
 
     final updated = current.copyWith(isCompleted: !current.isCompleted);
+
     _repository.save(updated);
 
     _tasks = [
@@ -80,6 +115,7 @@ class TasksViewModel extends ChangeNotifier {
         description,
         priority,
       );
+
       _tasks = [..._tasks, created];
     } finally {
       isSaving = false;
@@ -95,6 +131,7 @@ class TasksViewModel extends ChangeNotifier {
 
     try {
       await _repository.updateTask(task);
+
       _tasks = [
         for (final item in _tasks)
           if (item.id == task.id) task else item,
