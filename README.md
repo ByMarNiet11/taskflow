@@ -1,36 +1,28 @@
-# TaskFlow
+# taskflow
 
-Aplicación móvil desarrollada con Flutter para la gestión y organización
-de tareas académicas de estudiantes universitarios.
+A new Flutter project.
+
+## Getting Started
+
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
 
 ## Alcance de TaskFlow
 
-**Problema:** las actividades académicas pueden quedar dispersas y es
-difícil saber cuáles siguen pendientes.
+**Problema:** las actividades académicas pueden quedar dispersas y es difícil saber cuáles siguen pendientes.
 
-**Usuario objetivo:** estudiante universitario que organiza sus tareas
-y entregas de la semana.
+**Usuario objetivo:** estudiante universitario que organiza sus tareas y entregas de la semana.
 
-## Funcionalidades implementadas
-
-- Visualización de tareas.
-- Consulta del detalle de una tarea.
-- Creación, edición y eliminación de tareas.
-- Cambio de estado entre pendiente y completada.
-- Navegación mediante GoRouter.
-- Gestión de estado mediante Provider y ChangeNotifier.
-- Consumo de API REST mediante Dio.
-- Manejo de errores y estados de carga.
-- Actualización manual de tareas.
-- Configuración y persistencia de preferencias del usuario.
-- Almacenamiento del nombre del usuario mediante SharedPreferences.
-- Búsqueda de tareas por título.
-- Filtro de tareas pendientes.
-- Limpieza de búsqueda y filtros.
-- Mensaje cuando no existen resultados.
-- Mejoras básicas de accesibilidad.
-
-## Tareas de ejemplo
+### Tareas de ejemplo
 
 - Preparar exposición — prioridad alta — pendiente.
 - Revisar apuntes de clase — prioridad alta — pendiente.
@@ -38,14 +30,13 @@ y entregas de la semana.
 - Organizar entregas de la semana — prioridad alta — pendiente.
 - Avanzar proyecto académico — prioridad media — pendiente.
 
-## Historias de usuario y criterios de aceptación
+### Historias de usuario y criterios de aceptación
 
 1. Como estudiante, quiero ver mis tareas para identificar qué debo hacer.  
-   **Criterio:** la lista muestra el título, la prioridad y el estado
-   de cada tarea.
+   **Criterio:** la lista muestra el título, la prioridad y el estado de cada tarea.
 
 2. Como estudiante, quiero abrir una tarea para consultar su información.  
-   **Criterio:** al tocar una tarjeta aparece el detalle de esa tarea.
+   **Criterio:** al tocar una tarjeta aparece el detalle de esa misma tarea.
 
 3. Como estudiante, quiero crear una tarea para registrar un pendiente.  
    **Criterio:** al guardar una tarea válida, aparece en la lista.
@@ -53,224 +44,48 @@ y entregas de la semana.
 4. Como estudiante, quiero editar una tarea para corregir sus datos.  
    **Criterio:** los cambios guardados aparecen en la lista y en el detalle.
 
-5. Como estudiante, quiero eliminar una tarea para organizar mi lista.  
+5. Como estudiante, quiero eliminar una tarea terminada para limpiar la lista.  
    **Criterio:** después de confirmar la eliminación, la tarea desaparece.
 
-6. Como estudiante, quiero guardar mis preferencias personales.  
-   **Criterio:** el nombre del usuario se conserva al reiniciar la aplicación.
+Las funciones de crear, editar y eliminar se implementarán en sesiones posteriores.
 
-7. Como estudiante, quiero buscar tareas por título.  
-   **Criterio:** la lista muestra únicamente las tareas que coinciden
-   con el texto ingresado, independientemente de las mayúsculas.
+### Modelo de datos
 
-8. Como estudiante, quiero filtrar las tareas pendientes.  
-   **Criterio:** al activar el filtro, se ocultan las tareas completadas.
+`Task` contiene:
 
-9. Como estudiante, quiero limpiar los filtros aplicados.  
-   **Criterio:** la búsqueda se vacía y se recupera la lista completa.
+- `id`: identificador entero único.
+- `title`: título de la tarea.
+- `description`: descripción.
+- `priority`: prioridad alta, media o baja.
+- `isCompleted`: indica si está completada.
+- `userId`: identificador entero del usuario de prueba; en los ejemplos se usa `1`.
 
-10. Como estudiante, quiero saber cuándo una búsqueda no tiene resultados.  
-    **Criterio:** la aplicación muestra un mensaje informativo.
+### Pantallas previstas
 
-## Modelo de datos
+- **Lista:** tarjetas con las tareas y una futura acción para crear.
+- **Detalle:** información completa de la tarea.
+- **Formulario:** campos para el título, la descripción y la prioridad.
 
-La entidad `Task` contiene:
+### Requisitos de calidad
 
-| Campo | Tipo | Descripción |
-| --- | --- | --- |
-| id | int | Identificador único de la tarea |
-| title | String | Título de la tarea |
-| description | String | Descripción de la tarea |
-| priority | String | Prioridad alta, media o baja |
-| isCompleted | bool | Estado de cumplimiento |
-| userId | int | Identificador del usuario |
+- La navegación usa textos comprensibles.
+- Si se busca un identificador inexistente, la app muestra un mensaje.
 
-## Pantallas implementadas
+### API prevista
 
-- **Lista:** visualización de tareas, búsqueda y filtros.
-- **Detalle:** información completa de una tarea.
-- **Formulario:** creación y edición de tareas.
-- **Configuración:** preferencias personales del usuario.
+Estas son operaciones que TaskFlow podría necesitar más adelante; todavía no hay una API conectada.
 
-## Tecnologías utilizadas
-
-- Flutter.
-- Dart.
-- Material Design.
-- GoRouter.
-- Provider.
-- ChangeNotifier.
-- Dio.
-- SharedPreferences.
-- JSONPlaceholder.
-- Flutter Test.
-
-## Arquitectura del proyecto
-
-TaskFlow utiliza una organización por funcionalidades, separando
-las responsabilidades de presentación, dominio y acceso a datos.
-
-```text
-lib/
-├── app/
-├── core/
-├── features/
-│   └── tasks/
-│       ├── data/
-│       ├── domain/
-│       └── presentation/
-│           ├── task_detail_screen.dart
-│           ├── task_form_screen.dart
-│           ├── task_list_screen.dart
-│           ├── task_search_controls.dart
-│           └── tasks_view_model.dart
-└── main.dart
-```
-
-### Capas
-
-- **Presentación:** pantallas, widgets y ViewModels.
-- **Dominio:** modelo de datos de las tareas.
-- **Datos:** repositorios y servicios de comunicación con la API.
+- `GET /tasks` — listar tareas.
+- `GET /tasks/:id` — consultar el detalle.
+- `POST /tasks` — crear una tarea.
+- `PATCH /tasks/:id` — actualizar una tarea.
+- `DELETE /tasks/:id` — eliminar una tarea.
 
 ## API de tareas
 
-La aplicación utiliza JSONPlaceholder como API REST de práctica.
-
-Endpoint:
-
+La aplicación consulta JSONPlaceholder en:
 https://jsonplaceholder.typicode.com/todos?userId=2
 
-El parámetro `userId` permite consultar las tareas del usuario 2.
-La API proporciona los campos `userId`, `id`, `title` y `completed`.
+El parámetro `userId` filtra las tareas del usuario 2. La API entrega los campos `userId`, `id`, `title` y `completed`. TaskFlow completa `description` y `priority` con valores de ejemplo porque la API no los proporciona.
 
-TaskFlow complementa los campos `description` y `priority` con valores
-de ejemplo, debido a que estos no son proporcionados por la API.
-
-### Operaciones REST
-
-| Método | Endpoint | Operación |
-| --- | --- | --- |
-| GET | /todos | Listar tareas |
-| GET | /todos/:id | Consultar una tarea |
-| POST | /todos | Crear una tarea |
-| PATCH | /todos/:id | Actualizar una tarea |
-| DELETE | /todos/:id | Eliminar una tarea |
-
-JSONPlaceholder simula las operaciones de escritura, pero no almacena
-permanentemente los cambios en el servidor.
-
-## Sesión 13: Configuración y persistencia
-
-Se incorporó SharedPreferences para almacenar preferencias personales
-del usuario.
-
-Funcionalidades:
-
-- Pantalla de configuración.
-- Personalización del nombre del usuario.
-- Persistencia local de preferencias.
-- Recuperación de preferencias al reiniciar la aplicación.
-
-## Sesión 14: Búsqueda, filtros y accesibilidad
-
-Se implementaron mecanismos para facilitar la organización y
-localización de tareas dentro de la aplicación.
-
-### Búsqueda
-
-- Búsqueda por título en tiempo real.
-- Comparación independiente de mayúsculas y minúsculas.
-- Actualización automática de los resultados.
-
-### Filtros
-
-- Filtro de tareas pendientes mediante un interruptor.
-- Combinación de búsqueda y filtro de estado.
-- Botón para limpiar todos los filtros.
-- Mensaje informativo cuando no existen coincidencias.
-
-### Accesibilidad
-
-- Etiquetas descriptivas en los botones.
-- Etiquetas semánticas para los estados de las tareas.
-- Etiqueta semántica en el indicador de carga.
-- Mensajes comprensibles para el usuario.
-- Identificación del estado de las tareas mediante iconos.
-
-### Archivos principales modificados
-
-- `tasks_view_model.dart`: lógica de búsqueda y filtrado.
-- `task_search_controls.dart`: controles de búsqueda y filtros.
-- `task_list_screen.dart`: integración de los controles, resultados
-  filtrados y mejoras de accesibilidad.
-
-## Instalación y ejecución
-
-Instalar las dependencias:
-
-```bash
-flutter pub get
-```
-
-Ejecutar en Microsoft Edge:
-
-```bash
-flutter run -d edge
-```
-
-Ejecutar en un dispositivo o emulador Android:
-
-```bash
-flutter run
-```
-
-## Pruebas y calidad del código
-
-Formatear el código:
-
-```bash
-dart format lib
-```
-
-Realizar análisis estático:
-
-```bash
-flutter analyze
-```
-
-Ejecutar las pruebas automatizadas:
-
-```bash
-flutter test
-```
-
-### Validaciones de la sesión 14
-
-- Búsqueda por título.
-- Búsqueda con mayúsculas y minúsculas.
-- Filtrado de tareas pendientes.
-- Combinación de búsqueda y filtros.
-- Búsqueda sin resultados.
-- Limpieza de filtros.
-- Funcionamiento de las operaciones anteriores.
-
-## Estado del proyecto
-
-**Sesión actual:** 14 — Búsqueda, filtros y accesibilidad.
-
-**Estado:** completada.
-
-TaskFlow cuenta con funcionalidades de gestión de tareas, comunicación
-con una API REST, persistencia de preferencias, búsqueda, filtros
-y mejoras básicas de accesibilidad.
-
-## Autor
-
-Marcelo Nieto
-
-Universidad Laica Eloy Alfaro de Manabí (ULEAM)
-
-Carrera de Tecnologías de la Información
-
-Asignatura: Aplicaciones Móviles.
+Al marcar una tarea como completada, el cambio se conserva solo en memoria y se pierde al recargar la aplicación. La API de práctica no guarda ese cambio.
