@@ -1,91 +1,400 @@
-# taskflow
+# TaskFlow
 
-A new Flutter project.
+Aplicación móvil desarrollada con Flutter para la gestión y organización
+de tareas académicas de estudiantes universitarios.
 
-## Getting Started
+## 1. Alcance del proyecto
 
-This project is a starting point for a Flutter application.
+**Problema:** las actividades académicas pueden quedar dispersas y es
+difícil saber cuáles siguen pendientes.
 
-A few resources to get you started if this is your first Flutter project:
+**Usuario objetivo:** estudiante universitario que organiza sus tareas
+y entregas de la semana.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**Objetivo:** proporcionar una aplicación que permita registrar,
+consultar, modificar, eliminar, buscar y organizar tareas académicas.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 2. Funcionalidades implementadas
 
-## Alcance de TaskFlow
+- Visualización de tareas.
+- Consulta del detalle de una tarea.
+- Creación, edición y eliminación de tareas.
+- Cambio de estado entre pendiente y completada.
+- Navegación mediante GoRouter.
+- Gestión de estado mediante Provider y ChangeNotifier.
+- Consumo de API REST mediante Dio.
+- Manejo de errores y estados de carga.
+- Actualización manual de tareas.
+- Pantalla de configuración.
+- Persistencia del nombre del usuario mediante SharedPreferences.
+- Búsqueda de tareas por título.
+- Filtro de tareas pendientes.
+- Limpieza de búsqueda y filtros.
+- Mensaje cuando no existen resultados.
+- Mejoras básicas de accesibilidad.
 
-**Problema:** las actividades académicas pueden quedar dispersas y es difícil saber cuáles siguen pendientes.
+## 3. Historias de usuario y criterios de aceptación
 
-**Usuario objetivo:** estudiante universitario que organiza sus tareas y entregas de la semana.
+| Historia de usuario | Criterio de aceptación |
+| --- | --- |
+| Visualizar mis tareas | Se muestra el título, prioridad y estado. |
+| Consultar una tarea | Se abre el detalle de la tarea seleccionada. |
+| Crear una tarea | La tarea válida aparece en el listado. |
+| Editar una tarea | Los cambios se reflejan en la aplicación. |
+| Eliminar una tarea | La tarea desaparece después de confirmar. |
+| Guardar preferencias | El nombre se conserva al reiniciar. |
+| Buscar tareas | Se muestran las coincidencias por título. |
+| Filtrar pendientes | Se ocultan las tareas completadas. |
+| Limpiar filtros | Se recupera el listado completo. |
+| Consultar búsquedas sin resultados | Se muestra un mensaje informativo. |
 
-### Tareas de ejemplo
+## 4. Modelo de datos
 
-- Preparar exposición — prioridad alta — pendiente.
-- Revisar apuntes de clase — prioridad alta — pendiente.
-- Revisar navegación de TaskFlow — prioridad baja — completada.
-- Organizar entregas de la semana — prioridad alta — pendiente.
-- Avanzar proyecto académico — prioridad media — pendiente.
+La entidad `Task` contiene los siguientes atributos:
 
-### Historias de usuario y criterios de aceptación
+| Campo | Tipo | Descripción |
+| --- | --- | --- |
+| id | int | Identificador único de la tarea. |
+| title | String | Título de la tarea. |
+| description | String | Descripción de la tarea. |
+| priority | String | Prioridad alta, media o baja. |
+| isCompleted | bool | Estado de cumplimiento. |
+| userId | int | Identificador del usuario. |
 
-1. Como estudiante, quiero ver mis tareas para identificar qué debo hacer.  
-   **Criterio:** la lista muestra el título, la prioridad y el estado de cada tarea.
+## 5. Tecnologías utilizadas
 
-2. Como estudiante, quiero abrir una tarea para consultar su información.  
-   **Criterio:** al tocar una tarjeta aparece el detalle de esa misma tarea.
+| Tecnología | Propósito |
+| --- | --- |
+| Flutter | Desarrollo de la aplicación. |
+| Dart | Lenguaje de programación. |
+| Material Design | Diseño de la interfaz. |
+| GoRouter | Navegación entre pantallas. |
+| Provider | Gestión de estado. |
+| ChangeNotifier | Notificación de cambios. |
+| Dio | Comunicación HTTP con la API. |
+| SharedPreferences | Persistencia de preferencias. |
+| JSONPlaceholder | API REST de práctica. |
+| Flutter Test | Pruebas automatizadas. |
+| Git y GitHub | Control de versiones. |
 
-3. Como estudiante, quiero crear una tarea para registrar un pendiente.  
-   **Criterio:** al guardar una tarea válida, aparece en la lista.
+## 6. Requisitos de instalación
 
-4. Como estudiante, quiero editar una tarea para corregir sus datos.  
-   **Criterio:** los cambios guardados aparecen en la lista y en el detalle.
+- Flutter SDK instalado y configurado.
+- Dart SDK incluido en Flutter.
+- Git.
+- Visual Studio Code o Android Studio.
+- Microsoft Edge para ejecución web.
+- Android SDK y emulador para ejecución móvil.
+- Conexión a Internet para consultar la API.
 
-5. Como estudiante, quiero eliminar una tarea terminada para limpiar la lista.  
-   **Criterio:** después de confirmar la eliminación, la tarea desaparece.
+Verificar el entorno de desarrollo:
 
-Las funciones de crear, editar y eliminar se implementarán en sesiones posteriores.
+```bash
+flutter doctor
+```
 
-### Modelo de datos
+## 7. Instalación y ejecución
 
-`Task` contiene:
+### Clonar el repositorio
 
-- `id`: identificador entero único.
-- `title`: título de la tarea.
-- `description`: descripción.
-- `priority`: prioridad alta, media o baja.
-- `isCompleted`: indica si está completada.
-- `userId`: identificador entero del usuario de prueba; en los ejemplos se usa `1`.
+```bash
+git clone https://github.com/ByMarNiet11/taskflow.git
+cd taskflow
+```
 
-### Pantallas previstas
+### Instalar las dependencias
 
-- **Lista:** tarjetas con las tareas y una futura acción para crear.
-- **Detalle:** información completa de la tarea.
-- **Formulario:** campos para el título, la descripción y la prioridad.
+```bash
+flutter pub get
+```
 
-### Requisitos de calidad
+### Consultar los dispositivos disponibles
 
-- La navegación usa textos comprensibles.
-- Si se busca un identificador inexistente, la app muestra un mensaje.
+```bash
+flutter devices
+```
 
-### API prevista
+### Ejecutar en Microsoft Edge
 
-Estas son operaciones que TaskFlow podría necesitar más adelante; todavía no hay una API conectada.
+```bash
+flutter run -d edge
+```
 
-- `GET /tasks` — listar tareas.
-- `GET /tasks/:id` — consultar el detalle.
-- `POST /tasks` — crear una tarea.
-- `PATCH /tasks/:id` — actualizar una tarea.
-- `DELETE /tasks/:id` — eliminar una tarea.
+Si la plataforma web no está disponible en el proyecto clonado,
+generar sus archivos mediante:
 
-## API de tareas
+```bash
+flutter create --platforms=web .
+```
 
-La aplicación consulta JSONPlaceholder en:
+### Ejecutar en Android
+
+Iniciar un emulador desde Android Studio o conectar un dispositivo
+Android con la depuración USB habilitada.
+
+```bash
+flutter run
+```
+
+## 8. Arquitectura del proyecto
+
+TaskFlow utiliza una arquitectura basada en MVVM
+(Model-View-ViewModel), organizada por funcionalidades y con separación
+de responsabilidades entre presentación, dominio y datos.
+
+### Estructura de carpetas
+
+```text
+lib/
+├── app/
+│   └── taskflow_app.dart
+├── core/
+│   ├── app_theme.dart
+│   ├── settings_screen.dart
+│   ├── task_failure.dart
+│   └── user_preferences.dart
+├── features/
+│   └── tasks/
+│       ├── data/
+│       │   ├── local_task_repository.dart
+│       │   ├── remote_task_repository.dart
+│       │   ├── task_api_service.dart
+│       │   └── task_repository.dart
+│       ├── domain/
+│       │   └── task.dart
+│       └── presentation/
+│           ├── task_detail_screen.dart
+│           ├── task_form_screen.dart
+│           ├── task_list_screen.dart
+│           ├── task_search_controls.dart
+│           └── tasks_view_model.dart
+└── main.dart
+```
+
+### Diagrama de arquitectura
+
+```mermaid
+flowchart TD
+    A[Usuario] --> B[Views - Pantallas Flutter]
+    B --> C[TasksViewModel]
+    C --> D[TaskRepository]
+    D --> E[RemoteTaskRepository]
+    D --> F[LocalTaskRepository]
+    E --> G[TaskApiService - Dio]
+    G --> H[API JSONPlaceholder]
+    C --> I[Modelo Task]
+    C -. Notificación de cambios .-> B
+    A --> J[SettingsScreen]
+    J --> K[UserPreferences]
+    K --> L[SharedPreferences]
+```
+
+### Responsabilidades de las capas
+
+**Presentación:** contiene las pantallas, widgets y ViewModels
+responsables de mostrar información y gestionar las interacciones
+del usuario.
+
+**Dominio:** contiene el modelo Task y la representación de los datos
+de las tareas.
+
+**Datos:** contiene los repositorios y servicios responsables de obtener
+y gestionar la información.
+
+**Core:** contiene componentes compartidos, preferencias, temas y
+manejo de errores.
+
+## 9. Navegación
+
+La aplicación utiliza GoRouter para administrar sus rutas.
+
+| Ruta | Pantalla |
+| --- | --- |
+| `/` | Listado de tareas. |
+| `/new` | Formulario de creación. |
+| `/task/:id` | Detalle de una tarea. |
+| `/settings` | Configuración del usuario. |
+
+## 10. API REST
+
+TaskFlow utiliza JSONPlaceholder como API REST de práctica.
+
+**URL base:**
+
+https://jsonplaceholder.typicode.com
+
+**Endpoint de consulta:**
+
 https://jsonplaceholder.typicode.com/todos?userId=2
 
-El parámetro `userId` filtra las tareas del usuario 2. La API entrega los campos `userId`, `id`, `title` y `completed`. TaskFlow completa `description` y `priority` con valores de ejemplo porque la API no los proporciona.
+El parámetro `userId` permite consultar las tareas del usuario 2.
 
-Al marcar una tarea como completada, el cambio se conserva solo en memoria y se pierde al recargar la aplicación. La API de práctica no guarda ese cambio.
+### Operaciones REST
+
+| Método | Endpoint | Operación |
+| --- | --- | --- |
+| GET | /todos | Listar tareas. |
+| GET | /todos/:id | Consultar una tarea. |
+| POST | /todos | Crear una tarea. |
+| PATCH | /todos/:id | Actualizar una tarea. |
+| DELETE | /todos/:id | Eliminar una tarea. |
+
+La API proporciona los campos `userId`, `id`, `title` y `completed`.
+TaskFlow complementa la descripción y prioridad con valores de ejemplo.
+
+JSONPlaceholder simula las operaciones de escritura, pero no almacena
+permanentemente las modificaciones realizadas.
+
+## 11. Persistencia de preferencias
+
+La aplicación utiliza SharedPreferences para almacenar información
+básica del usuario.
+
+- Registro del nombre del usuario.
+- Recuperación del nombre al reiniciar la aplicación.
+- Almacenamiento local de preferencias.
+- Pantalla de configuración.
+
+Las preferencias se almacenan independientemente de las tareas
+consultadas mediante la API.
+
+## 12. Búsqueda, filtros y accesibilidad
+
+Se implementaron las siguientes funcionalidades durante la sesión 14:
+
+- Búsqueda por título en tiempo real.
+- Comparación independiente de mayúsculas y minúsculas.
+- Filtro de tareas pendientes.
+- Combinación de búsqueda y filtro.
+- Botón para limpiar filtros.
+- Mensaje cuando no existen coincidencias.
+- Etiquetas semánticas en los estados de las tareas.
+- Textos descriptivos en botones.
+- Etiqueta semántica en el indicador de carga.
+
+## 13. Manejo de errores
+
+La aplicación contempla los siguientes escenarios:
+
+- Problemas de conexión con la API.
+- Errores durante la carga de información.
+- Errores inesperados.
+- Listado vacío.
+- Búsqueda sin resultados.
+- Identificador de tarea inexistente.
+- Errores durante las operaciones de escritura.
+
+Cuando ocurre un error de carga, se muestra un mensaje informativo
+y una opción para reintentar la operación.
+
+## 14. Capturas de pantalla
+
+### Listado de tareas
+
+![Listado de tareas](docs/capturas/lista.png)
+
+### Detalle de una tarea
+
+![Detalle de una tarea](docs/capturas/detalle.png)
+
+### Formulario de creación
+
+![Formulario de creación](docs/capturas/formulario.png)
+
+### Manejo de errores
+
+![Manejo de errores](docs/capturas/error.png)
+
+## 15. Pruebas y calidad del código
+
+### Formatear el código
+
+```bash
+dart format lib test
+```
+
+### Ejecutar análisis estático
+
+```bash
+flutter analyze
+```
+
+### Ejecutar pruebas automatizadas
+
+```bash
+flutter test
+```
+
+### Verificaciones realizadas
+
+| Verificación | Resultado |
+| --- | --- |
+| Análisis estático | Correcto |
+| Pruebas automatizadas | Correcto |
+| Ejecución en Microsoft Edge | Correcto |
+| Carga de tareas desde la API | Correcto |
+| Consulta del detalle | Correcto |
+| Creación de tareas | Correcto |
+| Edición de tareas | Correcto |
+| Eliminación de tareas | Correcto |
+| Cambio de estado | Correcto |
+| Búsqueda por título | Correcto |
+| Filtro de pendientes | Correcto |
+| Limpieza de filtros | Correcto |
+| Persistencia de preferencias | Correcto |
+| Manejo de errores | Correcto |
+
+## 16. Limitaciones conocidas
+
+- JSONPlaceholder es una API de prueba.
+- Las modificaciones de tareas no se almacenan permanentemente
+  en el servidor.
+- Las tareas consultadas desde la API requieren conexión a Internet.
+- No se dispone de autenticación real de usuarios.
+- No existe una base de datos local permanente para las tareas.
+- Los campos descripción y prioridad se complementan con valores
+  de ejemplo.
+
+## 17. Sesión 15: Refactorización, documentación y preparación de entrega
+
+Durante esta sesión se realizaron las siguientes actividades:
+
+- Revisión general de la estructura del proyecto.
+- Formateo del código fuente.
+- Ejecución del análisis estático.
+- Ejecución de pruebas automatizadas.
+- Validación de las funcionalidades implementadas.
+- Corrección de la ruta `/new` en GoRouter para permitir el acceso
+  al formulario de creación de tareas.
+- Actualización de la documentación técnica.
+- Elaboración del diagrama de arquitectura.
+- Documentación de los requisitos de instalación.
+- Incorporación de capturas de pantalla.
+- Identificación de las limitaciones conocidas.
+- Preparación del repositorio para la entrega final.
+
+## 18. Estado del proyecto
+
+| Sesión | Estado |
+| --- | --- |
+| Sesiones 1 a 12 | Completadas |
+| Sesión 13: Preferencias y persistencia | Completada |
+| Sesión 14: Búsqueda, filtros y accesibilidad | Completada |
+| Sesión 15: Refactorización y documentación | Completada |
+| Sesión 16: APK y presentación final | Pendiente |
+
+**Avance del curso:** 15 de 16 sesiones (93,75 %).
+
+## 19. Repositorio
+
+https://github.com/ByMarNiet11/taskflow
+
+## 20. Autor
+
+**Marcelo Nieto**
+
+Universidad Laica Eloy Alfaro de Manabí (ULEAM).
+
+Carrera: Tecnologías de la Información.
+
+Asignatura: Aplicaciones Móviles.

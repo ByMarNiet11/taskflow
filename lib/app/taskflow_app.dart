@@ -7,10 +7,16 @@ import '../core/settings_screen.dart';
 import '../core/user_preferences.dart';
 import '../features/tasks/presentation/task_detail_screen.dart';
 import '../features/tasks/presentation/task_list_screen.dart';
+import '../features/tasks/presentation/task_form_screen.dart';
 
 final appRouter = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (context, state) => const TaskListScreen()),
+
+    // Ruta para crear una nueva tarea.
+    GoRoute(path: '/new', builder: (context, state) => const TaskFormScreen()),
+
+    // Ruta para consultar el detalle de una tarea.
     GoRoute(
       path: '/task/:id',
       builder: (context, state) {
@@ -18,6 +24,8 @@ final appRouter = GoRouter(
         return TaskDetailScreen(taskId: taskId);
       },
     ),
+
+    // Ruta para configurar las preferencias del usuario.
     GoRoute(
       path: '/settings',
       builder: (context, state) => SettingsScreen(
