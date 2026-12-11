@@ -8,11 +8,12 @@ de tareas académicas de estudiantes universitarios.
 **Problema:** las actividades académicas pueden quedar dispersas y es
 difícil saber cuáles siguen pendientes.
 
-**Usuario objetivo:** estudiante universitario que organiza sus tareas
-y entregas de la semana.
+**Usuario objetivo:** estudiantes universitarios que necesitan organizar
+sus tareas y entregas académicas.
 
 **Objetivo:** proporcionar una aplicación que permita registrar,
-consultar, modificar, eliminar, buscar y organizar tareas académicas.
+consultar, modificar, eliminar, buscar y organizar tareas académicas
+mediante una interfaz sencilla y accesible.
 
 ## 2. Funcionalidades implementadas
 
@@ -32,6 +33,7 @@ consultar, modificar, eliminar, buscar y organizar tareas académicas.
 - Limpieza de búsqueda y filtros.
 - Mensaje cuando no existen resultados.
 - Mejoras básicas de accesibilidad.
+- Generación e instalación del APK en modo release.
 
 ## 3. Historias de usuario y criterios de aceptación
 
@@ -47,6 +49,7 @@ consultar, modificar, eliminar, buscar y organizar tareas académicas.
 | Filtrar pendientes | Se ocultan las tareas completadas. |
 | Limpiar filtros | Se recupera el listado completo. |
 | Consultar búsquedas sin resultados | Se muestra un mensaje informativo. |
+| Instalar la aplicación | El APK permite ejecutar TaskFlow en Android. |
 
 ## 4. Modelo de datos
 
@@ -75,16 +78,21 @@ La entidad `Task` contiene los siguientes atributos:
 | SharedPreferences | Persistencia de preferencias. |
 | JSONPlaceholder | API REST de práctica. |
 | Flutter Test | Pruebas automatizadas. |
-| Git y GitHub | Control de versiones. |
+| Gradle | Compilación para Android. |
+| Android Studio | Emulación y pruebas en Android. |
+| Git y GitHub | Control de versiones y distribución. |
 
 ## 6. Requisitos de instalación
+
+### Para desarrolladores
 
 - Flutter SDK instalado y configurado.
 - Dart SDK incluido en Flutter.
 - Git.
 - Visual Studio Code o Android Studio.
 - Microsoft Edge para ejecución web.
-- Android SDK y emulador para ejecución móvil.
+- Android SDK para compilación móvil.
+- Emulador Android o dispositivo físico.
 - Conexión a Internet para consultar la API.
 
 Verificar el entorno de desarrollo:
@@ -92,6 +100,13 @@ Verificar el entorno de desarrollo:
 ```bash
 flutter doctor
 ```
+
+### Para usuarios finales
+
+- Dispositivo Android compatible con el APK generado.
+- Conexión a Internet para consultar las tareas.
+- Permiso para instalar aplicaciones desde fuentes externas,
+  cuando Android lo solicite.
 
 ## 7. Instalación y ejecución
 
@@ -136,6 +151,14 @@ Android con la depuración USB habilitada.
 flutter run
 ```
 
+También se puede seleccionar un emulador específico:
+
+```bash
+flutter run -d emulator-5554
+```
+
+El identificador del dispositivo puede variar.
+
 ## 8. Arquitectura del proyecto
 
 TaskFlow utiliza una arquitectura basada en MVVM
@@ -145,30 +168,43 @@ de responsabilidades entre presentación, dominio y datos.
 ### Estructura de carpetas
 
 ```text
-lib/
-├── app/
-│   └── taskflow_app.dart
-├── core/
-│   ├── app_theme.dart
-│   ├── settings_screen.dart
-│   ├── task_failure.dart
-│   └── user_preferences.dart
-├── features/
-│   └── tasks/
-│       ├── data/
-│       │   ├── local_task_repository.dart
-│       │   ├── remote_task_repository.dart
-│       │   ├── task_api_service.dart
-│       │   └── task_repository.dart
-│       ├── domain/
-│       │   └── task.dart
-│       └── presentation/
-│           ├── task_detail_screen.dart
-│           ├── task_form_screen.dart
-│           ├── task_list_screen.dart
-│           ├── task_search_controls.dart
-│           └── tasks_view_model.dart
-└── main.dart
+taskflow/
+├── android/
+├── docs/
+│   ├── capturas/
+│   │   ├── detalle.png
+│   │   ├── error.png
+│   │   ├── formulario.png
+│   │   └── lista.png
+│   └── entrega-final.md
+├── lib/
+│   ├── app/
+│   │   └── taskflow_app.dart
+│   ├── core/
+│   │   ├── app_theme.dart
+│   │   ├── settings_screen.dart
+│   │   ├── task_failure.dart
+│   │   └── user_preferences.dart
+│   ├── features/
+│   │   └── tasks/
+│   │       ├── data/
+│   │       │   ├── local_task_repository.dart
+│   │       │   ├── remote_task_repository.dart
+│   │       │   ├── task_api_service.dart
+│   │       │   └── task_repository.dart
+│   │       ├── domain/
+│   │       │   └── task.dart
+│   │       └── presentation/
+│   │           ├── task_detail_screen.dart
+│   │           ├── task_form_screen.dart
+│   │           ├── task_list_screen.dart
+│   │           ├── task_search_controls.dart
+│   │           └── tasks_view_model.dart
+│   └── main.dart
+├── test/
+├── README.md
+├── pubspec.yaml
+└── pubspec.lock
 ```
 
 ### Diagrama de arquitectura
@@ -183,7 +219,7 @@ flowchart TD
     E --> G[TaskApiService - Dio]
     G --> H[API JSONPlaceholder]
     C --> I[Modelo Task]
-    C -. Notificación de cambios .-> B
+    C -. Notificacion de cambios .-> B
     A --> J[SettingsScreen]
     J --> K[UserPreferences]
     K --> L[SharedPreferences]
@@ -198,8 +234,8 @@ del usuario.
 **Dominio:** contiene el modelo Task y la representación de los datos
 de las tareas.
 
-**Datos:** contiene los repositorios y servicios responsables de obtener
-y gestionar la información.
+**Datos:** contiene los repositorios y servicios responsables de
+obtener y gestionar la información.
 
 **Core:** contiene componentes compartidos, preferencias, temas y
 manejo de errores.
@@ -223,7 +259,7 @@ TaskFlow utiliza JSONPlaceholder como API REST de práctica.
 
 https://jsonplaceholder.typicode.com
 
-**Endpoint de consulta:**
+**Endpoint principal de consulta:**
 
 https://jsonplaceholder.typicode.com/todos?userId=2
 
@@ -240,6 +276,7 @@ El parámetro `userId` permite consultar las tareas del usuario 2.
 | DELETE | /todos/:id | Eliminar una tarea. |
 
 La API proporciona los campos `userId`, `id`, `title` y `completed`.
+
 TaskFlow complementa la descripción y prioridad con valores de ejemplo.
 
 JSONPlaceholder simula las operaciones de escritura, pero no almacena
@@ -260,8 +297,6 @@ consultadas mediante la API.
 
 ## 12. Búsqueda, filtros y accesibilidad
 
-Se implementaron las siguientes funcionalidades durante la sesión 14:
-
 - Búsqueda por título en tiempo real.
 - Comparación independiente de mayúsculas y minúsculas.
 - Filtro de tareas pendientes.
@@ -271,6 +306,7 @@ Se implementaron las siguientes funcionalidades durante la sesión 14:
 - Etiquetas semánticas en los estados de las tareas.
 - Textos descriptivos en botones.
 - Etiqueta semántica en el indicador de carga.
+- Identificación del estado de las tareas mediante iconos.
 
 ## 13. Manejo de errores
 
@@ -332,6 +368,7 @@ flutter test
 | Análisis estático | Correcto |
 | Pruebas automatizadas | Correcto |
 | Ejecución en Microsoft Edge | Correcto |
+| Ejecución en emulador Android | Correcto |
 | Carga de tareas desde la API | Correcto |
 | Consulta del detalle | Correcto |
 | Creación de tareas | Correcto |
@@ -343,6 +380,9 @@ flutter test
 | Limpieza de filtros | Correcto |
 | Persistencia de preferencias | Correcto |
 | Manejo de errores | Correcto |
+| Compilación del APK release | Correcto |
+| Instalación del APK en Android | Correcto |
+| Comprobación funcional del APK | Correcto |
 
 ## 16. Limitaciones conocidas
 
@@ -354,8 +394,10 @@ flutter test
 - No existe una base de datos local permanente para las tareas.
 - Los campos descripción y prioridad se complementan con valores
   de ejemplo.
+- La aplicación tiene un propósito académico.
+- No se ha realizado una publicación comercial en Google Play.
 
-## 17. Sesión 15: Refactorización, documentación y preparación de entrega
+## 17. Sesión 15: Refactorización y documentación
 
 Durante esta sesión se realizaron las siguientes actividades:
 
@@ -364,8 +406,7 @@ Durante esta sesión se realizaron las siguientes actividades:
 - Ejecución del análisis estático.
 - Ejecución de pruebas automatizadas.
 - Validación de las funcionalidades implementadas.
-- Corrección de la ruta `/new` en GoRouter para permitir el acceso
-  al formulario de creación de tareas.
+- Corrección de la ruta `/new` en GoRouter.
 - Actualización de la documentación técnica.
 - Elaboración del diagrama de arquitectura.
 - Documentación de los requisitos de instalación.
@@ -373,7 +414,64 @@ Durante esta sesión se realizaron las siguientes actividades:
 - Identificación de las limitaciones conocidas.
 - Preparación del repositorio para la entrega final.
 
-## 18. Estado del proyecto
+## 18. Sesión 16: APK y presentación final
+
+Durante esta sesión se realizaron las siguientes actividades:
+
+- Verificación final del código fuente.
+- Ejecución del análisis estático y pruebas automatizadas.
+- Verificación del permiso de Internet en AndroidManifest.xml.
+- Configuración de Gradle para la compilación de Kotlin.
+- Migración del proyecto a una ubicación local de Windows.
+- Resolución de problemas de compilación relacionados con las
+  dependencias ubicadas en diferentes unidades de almacenamiento.
+- Ejecución de TaskFlow en un emulador Android.
+- Generación del APK en modo release.
+- Instalación del APK mediante ADB.
+- Comprobación funcional de la aplicación instalada.
+- Elaboración de la presentación escrita.
+- Actualización de la documentación final.
+
+### Generación del APK
+
+Para generar el instalador de Android, ejecutar:
+
+```bash
+flutter build apk --release
+```
+
+El archivo generado se encuentra en:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Instalación mediante Flutter
+
+```bash
+flutter install --release -d emulator-5554
+```
+
+### Instalación alternativa mediante ADB
+
+Si la instalación mediante Flutter presenta problemas, se puede
+utilizar ADB directamente:
+
+```bash
+adb -s emulator-5554 install --no-streaming -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Descarga del APK
+
+El APK se distribuirá mediante GitHub Releases.
+
+- Versión de entrega: `v1.0.0`.
+- Plataforma: Android.
+- Modo de compilación: Release.
+
+[Descargar TaskFlow v1.0.0](https://github.com/ByMarNiet11/taskflow/releases/tag/v1.0.0)
+
+## 19. Estado del proyecto
 
 | Sesión | Estado |
 | --- | --- |
@@ -381,15 +479,33 @@ Durante esta sesión se realizaron las siguientes actividades:
 | Sesión 13: Preferencias y persistencia | Completada |
 | Sesión 14: Búsqueda, filtros y accesibilidad | Completada |
 | Sesión 15: Refactorización y documentación | Completada |
-| Sesión 16: APK y presentación final | Pendiente |
+| Sesión 16: APK y presentación final | Completada |
 
-**Avance del curso:** 15 de 16 sesiones (93,75 %).
+**Avance del curso:** 16 de 16 sesiones (100 %).
 
-## 19. Repositorio
+**Estado del desarrollo:** completado.
 
-https://github.com/ByMarNiet11/taskflow
+## 20. Entregables finales
 
-## 20. Autor
+- [Repositorio de código fuente](https://github.com/ByMarNiet11/taskflow)
+- [Presentación escrita](docs/entrega-final.md)
+- [Capturas de pantalla](docs/capturas/)
+- [APK de TaskFlow](https://github.com/ByMarNiet11/taskflow/releases/tag/v1.0.0)
+- [Historial de commits](https://github.com/ByMarNiet11/taskflow/commits/main/)
+
+## 21. Conclusión
+
+TaskFlow integra los conocimientos adquiridos durante las 16 sesiones
+del curso de Flutter, aplicando desarrollo de interfaces, navegación,
+arquitectura MVVM, gestión de estado, consumo de servicios REST,
+persistencia de preferencias, manejo de errores, accesibilidad,
+pruebas automatizadas y compilación para Android.
+
+El resultado es una aplicación funcional que permite organizar tareas
+académicas y constituye una base para futuros proyectos de desarrollo
+móvil.
+
+## 22. Autor
 
 **Marcelo Nieto**
 
